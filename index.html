@@ -21,6 +21,7 @@
         <a href="#gallery">图像</a>
         <a href="#systems">系统</a>
         <a href="#ems">EMS</a>
+        <a href="#calculator">计算</a>
         <a href="#log">日志</a>
       </nav>
     </header>
@@ -189,6 +190,66 @@
             <p>裂变电源承担基载，燃料电池补充长时供电，EMS 降低 L2 与 L3 负载。</p>
           </div>
         </div>
+      </section>
+
+      <section class="section calculator-section" id="calculator" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <p class="section-kicker">Interactive Model</p>
+          <h2 id="calculator-title">太阳能板面积估算器</h2>
+          <p>
+            输入要维持的舱内温度，模型会估算热控系统每天至少需要多少太阳能板面积，并把储能电池的往返效率损耗计入结果。
+          </p>
+        </div>
+        <div class="calculator-layout">
+          <form class="calculator-form" id="solar-calculator-form">
+            <label for="target-temperature">目标室温</label>
+            <div class="temperature-control">
+              <input
+                id="target-temperature"
+                name="target-temperature"
+                type="number"
+                min="0"
+                max="30"
+                step="1"
+                value="22"
+                inputmode="decimal"
+              >
+              <span>°C</span>
+            </div>
+            <button type="submit">重新计算</button>
+          </form>
+          <div class="calculator-result" aria-live="polite">
+            <span class="result-label">至少太阳能板面积</span>
+            <strong id="solar-panel-area">正在计算...</strong>
+            <p>
+              目标室温 <span id="solar-target-temp">22°C</span> 时，热控负载约
+              <span id="solar-heating-power">--</span>；每天需太阳能补回
+              <span id="solar-total-energy">--</span>，其中电池效率造成的额外能量约
+              <span id="solar-battery-loss">--</span>。
+            </p>
+          </div>
+        </div>
+        <div class="assumption-grid" aria-label="计算默认假设">
+          <div>
+            <span>生态舱面积</span>
+            <strong id="solar-assumption-area">50 m²</strong>
+          </div>
+          <div>
+            <span>每日太阳发电</span>
+            <strong id="solar-assumption-sun">8 h</strong>
+          </div>
+          <div>
+            <span>储能维持时间</span>
+            <strong id="solar-assumption-storage">16 h</strong>
+          </div>
+          <div>
+            <span>电池往返效率</span>
+            <strong id="solar-assumption-battery">85%</strong>
+          </div>
+        </div>
+        <p class="calculator-note">
+          当前为早期科研估算模型：默认外部等效低温 -60°C，太阳辐照 1361 W/m²，太阳能板效率 30%。真实工程还需要加入舱体材料、散热器、作物灯、设备发热和月面遮挡等参数。
+        </p>
       </section>
 
       <section class="section risk-section" aria-labelledby="risk-title">

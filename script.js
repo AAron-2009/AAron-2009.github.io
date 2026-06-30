@@ -1,4 +1,10 @@
-const logRoot = document.querySelector("#research-log");
+import {
+  DEFAULT_SOLAR_ASSUMPTIONS,
+  calculateSolarPanelArea,
+  formatSolarResult,
+} from "./solar-calculator.js";
+
+const logRoot = typeof document !== "undefined" ? document.querySelector("#research-log") : null;
 
 function createTag(tag) {
   const span = document.createElement("span");
@@ -57,4 +63,58 @@ export async function renderResearchLog() {
   }
 }
 
-renderResearchLog();
+function formatNumber(value, digits = 1) {
+  return new Intl.NumberFormat("zh-CN", {
+    maximumFractionDigits: digits,
+    minimumFractionDigits: digits,
+  }).format(value);
+}
+
+function setText(selector, value) {
+  const node = document.querySelector(selector);
+  if (node) node.textContent = value;
+}
+
+export function renderSolarEstimate(targetTempC) {
+  const estimate = calculateSolarPanelArea(targetTempC);
+  setText("#solar-panel-area", formatSolarResult(estimate.panelAreaM2));
+  setText("#solar-heating-power", `${formatNumber(estimate.heatingPowerKW)} kW`);
+  setText("#solar-total-energy", `${formatNumber(estimate.totalSolarEnergyKWh)} kWh`);
+  setText("#solar-battery-loss", `${formatNumber(estimate.batteryLossEnergyKWh)} kWh`);
+  setText("#solar-target-temp", `${formatNumber(estimate.targetTempC, 0)}°C`);
+  return estimate;
+}
+
+export function initSolarCalculator() {
+  if (typeof document === "undefined") return;
+
+  const form = document.querySelector("#solar-calculator-form");
+  const input = document.querySelector("#target-temperature");
+  if (!form || !input) return;
+
+  setText(
+    "#solar-assumption-battery",
+    `${Math.round(DEFAULT_SOLAR_ASSUMPTIONS.batteryRoundTripEfficiency * 100)}%`,
+  );
+  setText("#solar-assumption-area", `${DEFAULT_SOLAR_ASSUMPTIONS.roomFloorAreaM2} m²`);
+  setText("#solar-assumption-sun", `${DEFAULT_SOLAR_ASSUMPTIONS.sunlightHours} h`);
+  setText("#solar-assumption-storage", `${DEFAULT_SOLAR_ASSUMPTIONS.storageHours} h`);
+
+  const update = () => {
+    const estimate = renderSolarEstimate(input.value);
+    input.setAttribute("aria-valuetext", `${estimate.targetTempC} 摄氏度`);
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    update();
+  });
+
+  input.addEventListener("input", update);
+  update();
+}
+
+if (typeof document !== "undefined") {
+  renderResearchLog();
+  initSolarCalculator();
+}

@@ -20,6 +20,10 @@ http://127.0.0.1:4173/
 
 每天把新的研究进展追加到 `data/research-log.json` 的 `entries` 数组中即可。
 
+## 互动计算器
+
+网站包含一个太阳能板面积估算器。计算核心在 `solar-calculator.js`，默认按 50 平方米生态舱、8 小时太阳发电、16 小时储能维持、85% 电池往返效率估算。后续如果要改房间面积、太阳能板效率或电池效率，优先改这个文件里的 `DEFAULT_SOLAR_ASSUMPTIONS`。
+
 ## 图片来源
 
 页面中的月面、地出和极区阴影图片来自 NASA Image and Video Library，并以本地副本形式保存在 `assets` 目录中。
