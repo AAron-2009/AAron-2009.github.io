@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>月球生态农场 | Lunar Ecological Farm</title>
+    <meta
+      name="description"
+      content="面向月球南极基地的封闭式农业、资源循环与 EMS 调度科研项目。"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="月球生态农场首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>月球生态农场</span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#overview">概览</a>
+        <a href="#gallery">图像</a>
+        <a href="#systems">系统</a>
+        <a href="#ems">EMS</a>
+        <a href="#log">日志</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Lunar Ecological Farm Research</p>
+          <h1 id="hero-title">月球生态农场</h1>
+          <p class="hero-lede">
+            面向月球南极基地的封闭式农业与资源循环系统：用作物、水循环、热控、光照、供电和 EMS 调度维持一个可持续运行的生命支持单元。
+          </p>
+          <div class="hero-stats" aria-label="项目关键指标">
+            <div>
+              <strong>6</strong>
+              <span>核心系统</span>
+            </div>
+            <div>
+              <strong>90-95%</strong>
+              <span>目标水回收率</span>
+            </div>
+            <div>
+              <strong>L0-L3</strong>
+              <span>调度优先级</span>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="assets/lunar-farm-overview.png" alt="月球生态农场初步方案总览图">
+          <figcaption>月球农场由农业舱、水处理、微藻反应器、能源中心和 EMS 调度中心构成。</figcaption>
+        </figure>
+      </section>
+
+      <section class="section split-section" id="overview" aria-labelledby="overview-title">
+        <div>
+          <p class="section-kicker">Project Logic</p>
+          <h2 id="overview-title">为什么必须是闭环系统</h2>
+        </div>
+        <div class="overview-text">
+          <p>
+            月球没有可用大气，植物不能暴露在表面；极端温差、长月夜、月尘、辐射、微陨石与低重力共同决定了月球农场不能依赖自然环境缓冲。
+          </p>
+          <p>
+            农场的核心不是单独种菜，而是把氧气、二氧化碳、水、热量、能源和作物生产连接成一个工程化闭环。任何一个系统波动，都会影响整个生态舱。
+          </p>
+        </div>
+      </section>
+
+      <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading">
+          <p class="section-kicker">NASA 图片资料</p>
+          <h2 id="gallery-title">月球图像资料</h2>
+        </div>
+        <div class="image-gallery">
+          <figure class="image-tile image-tile-large">
+            <img src="assets/moon-surface.jpg" alt="Apollo 11 宇航员在月球表面行走">
+            <figcaption>
+              <strong>月面作业环境</strong>
+              <span>无大气、月尘和低重力共同影响结构、机器人移动和舱外维护。</span>
+            </figcaption>
+          </figure>
+          <figure class="image-tile">
+            <img src="assets/earthrise.jpg" alt="从月球附近看到地球升起">
+            <figcaption>
+              <strong>地月关系</strong>
+              <span>通信延迟、运输距离和能源独立性决定了基地必须具备自主运行能力。</span>
+            </figcaption>
+          </figure>
+          <figure class="image-tile">
+            <img src="assets/lunar-polar-shadow.jpg" alt="月球极区阴影区域">
+            <figcaption>
+              <strong>极区阴影</strong>
+              <span>南极水冰与长日照高地共同影响选址、供电和采水机器人部署。</span>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="source-note">
+          图片来源：NASA Image and Video Library。页面保留本地副本，用于 GitHub Pages 稳定展示。
+        </p>
+      </section>
+
+      <section class="section" id="systems" aria-labelledby="systems-title">
+        <div class="section-heading">
+          <p class="section-kicker">Subsystems</p>
+          <h2 id="systems-title">核心系统模块</h2>
+        </div>
+        <div class="module-grid">
+          <article class="module-card" data-module="crops">
+            <span class="module-index">01</span>
+            <h3>农作物层级</h3>
+            <p>生菜作为快速氧气缓冲器；土豆承担高热量主粮；大豆、豌豆和蚕豆补足蛋白；番茄、草莓与微藻增强系统稳定性。</p>
+          </article>
+          <article class="module-card" data-module="water">
+            <span class="module-index">02</span>
+            <h3>水循环系统</h3>
+            <p>水来自宇航员用水、植物蒸腾冷凝水、尿液汗液和月球冰补充源，通过物理净化、生化处理与高纯水回收实现封闭循环。</p>
+          </article>
+          <article class="module-card" data-module="lighting">
+            <span class="module-index">03</span>
+            <h3>光照系统</h3>
+            <p>LED 植物灯是主要负载之一，红光促进生长，蓝光塑造叶片结构，白光调节整体形态，并按作物分区动态调节光周期与强度。</p>
+          </article>
+          <article class="module-card" data-module="thermal">
+            <span class="module-index">04</span>
+            <h3>热控制系统</h3>
+            <p>通过热管、金属导热板、强制液冷、空气循环、相变材料、热水储罐和深空散热板，抵抗强温差和低温冻结风险。</p>
+          </article>
+          <article class="module-card" data-module="energy">
+            <span class="module-index">05</span>
+            <h3>供电微电网</h3>
+            <p>太阳能为主能源，电池与超级电容承担缓冲，燃料电池负责长时备用，小型裂变电源提供不依赖环境的基载输出。</p>
+          </article>
+          <article class="module-card" data-module="ems">
+            <span class="module-index">06</span>
+            <h3>EMS 调度中心</h3>
+            <p>统一调度电、水、氧气、热控、通信和机器人任务，在白天、夜间与长阴影状态下切换能源流和负载优先级。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section priority-section" id="ems" aria-labelledby="ems-title">
+        <div class="section-heading">
+          <p class="section-kicker">Energy Management System</p>
+          <h2 id="ems-title">EMS 调度优先级</h2>
+        </div>
+        <div class="priority-list">
+          <article>
+            <span>L0</span>
+            <h3>绝对不能断</h3>
+            <p>氧气、舱压、CO₂ 去除、热控。</p>
+          </article>
+          <article>
+            <span>L1</span>
+            <h3>必须稳定</h3>
+            <p>水循环、通信、基础照明。</p>
+          </article>
+          <article>
+            <span>L2</span>
+            <h3>可调节</h3>
+            <p>植物光照、微藻系统、生态生产。</p>
+          </article>
+          <article>
+            <span>L3</span>
+            <h3>可关闭</h3>
+            <p>科研实验、非关键实验、机器人任务。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section flow-section" aria-labelledby="flow-title">
+        <div>
+          <p class="section-kicker">Energy Flow</p>
+          <h2 id="flow-title">能源流逻辑</h2>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <strong>白天</strong>
+            <p>太阳能直接供电，同时为电池充电，并电解水制备 H₂ 与 O₂。</p>
+          </div>
+          <div class="flow-step">
+            <strong>夜间</strong>
+            <p>电池与燃料电池共同承担生命支持、基础照明和必要热控。</p>
+          </div>
+          <div class="flow-step">
+            <strong>长阴影</strong>
+            <p>裂变电源承担基载，燃料电池补充长时供电，EMS 降低 L2 与 L3 负载。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section risk-section" aria-labelledby="risk-title">
+        <div class="section-heading">
+          <p class="section-kicker">Risk Register</p>
+          <h2 id="risk-title">需要持续研究的问题</h2>
+        </div>
+        <ul class="risk-list">
+          <li>气压泄漏：陨石冲击和月尘磨损可能破坏密封结构。</li>
+          <li>火灾：密闭舱内氧气、电力和作物材料增加风险耦合。</li>
+          <li>过冷：水冻结、管路堵塞、电池无法启动都会影响闭环运行。</li>
+          <li>低重力流体：气泡分离、沉降过滤和自然排水都需要工程化替代。</li>
+        </ul>
+      </section>
+
+      <section class="section log-section" id="log" aria-labelledby="log-title">
+        <div class="section-heading">
+          <p class="section-kicker">Research Log</p>
+          <h2 id="log-title">研究日志</h2>
+        </div>
+        <div class="log-timeline" id="research-log" aria-live="polite">
+          <p class="loading-text">正在载入研究记录...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Moon Farm Research · AAron-2009 · GitHub Pages Ready</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
