@@ -1,5 +1,6 @@
 work/
 outputs/
+.superpowers/
 docs/superpowers/
 *.log
 .DS_Store
