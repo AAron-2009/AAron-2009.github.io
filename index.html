@@ -8,7 +8,7 @@
       name="description"
       content="面向月球南极基地的封闭式农业、资源循环与 EMS 调度科研项目。"
     >
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=lunar-energy-1">
   </head>
   <body>
     <header class="site-header">
@@ -195,61 +195,227 @@
       <section class="section calculator-section" id="calculator" aria-labelledby="calculator-title">
         <div class="section-heading">
           <p class="section-kicker">Interactive Model</p>
-          <h2 id="calculator-title">太阳能板面积估算器</h2>
+          <h2 id="calculator-title">月球生态农场能源估算模型</h2>
           <p>
-            输入要维持的舱内温度，模型会估算热控系统每天至少需要多少太阳能板面积，并把储能电池的往返效率损耗计入结果。
+            联动估算月球环境、舱体保温、植物生产、水—空气循环、制氧、太阳能损失与储能约束，观察 Water–Food–Energy 系统的耦合影响。
           </p>
         </div>
-        <div class="calculator-layout">
-          <form class="calculator-form" id="solar-calculator-form">
-            <label for="target-temperature">目标室温</label>
-            <div class="temperature-control">
-              <input
-                id="target-temperature"
-                name="target-temperature"
-                type="number"
-                min="0"
-                max="30"
-                step="1"
-                value="22"
-                inputmode="decimal"
-              >
-              <span>°C</span>
+
+        <form class="energy-form" id="lunar-energy-form">
+          <fieldset class="parameter-group parameter-environment">
+            <legend><span>01</span> 月球环境参数</legend>
+            <div class="parameter-grid">
+              <div class="parameter-field parameter-field-wide">
+                <label for="environment-mode">外部环境模式</label>
+                <select id="environment-mode" name="environmentMode">
+                  <option value="custom" selected>自定义</option>
+                  <option value="highland">南极高地日照区</option>
+                  <option value="shadow">南极长阴影区</option>
+                  <option value="lunarNight">月夜极寒模式</option>
+                </select>
+              </div>
+              <div class="parameter-field">
+                <label for="outside-temp">外部等效温度 <span>°C</span></label>
+                <input id="outside-temp" name="T_outside" type="number" min="-250" max="150" step="1" value="-60" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="sun-hours">每日有效发电 <span>h/day</span></label>
+                <input id="sun-hours" name="sunHours" type="number" min="0.1" max="24" step="0.1" value="8" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="angle-efficiency">入射角效率 <span>0–1</span></label>
+                <input id="angle-efficiency" name="angleEfficiency" type="number" min="0.01" max="1" step="0.01" value="0.75" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="dust-loss">月尘覆盖损失 <span>0–0.95</span></label>
+                <input id="dust-loss" name="dustLoss" type="number" min="0" max="0.95" step="0.01" value="0.15" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="temp-efficiency">组件温度效率 <span>0–1</span></label>
+                <input id="temp-efficiency" name="tempEfficiency" type="number" min="0.01" max="1" step="0.01" value="0.95" inputmode="decimal">
+              </div>
             </div>
-            <button type="submit">重新计算</button>
-          </form>
-          <div class="calculator-result" aria-live="polite">
-            <span class="result-label">至少太阳能板面积</span>
-            <strong id="solar-panel-area">正在计算...</strong>
-            <p>
-              目标室温 <span id="solar-target-temp">22°C</span> 时，热控负载约
-              <span id="solar-heating-power">--</span>；每天需太阳能补回
-              <span id="solar-total-energy">--</span>，其中电池效率造成的额外能量约
-              <span id="solar-battery-loss">--</span>。
-            </p>
+          </fieldset>
+
+          <fieldset class="parameter-group parameter-habitat">
+            <legend><span>02</span> 生态舱参数</legend>
+            <div class="parameter-grid">
+              <div class="parameter-field">
+                <label for="inside-temp">目标室温 <span>°C</span></label>
+                <input id="inside-temp" name="T_inside" type="number" min="-20" max="50" step="1" value="26" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="habitat-area">生态舱面积 <span>m²</span></label>
+                <input id="habitat-area" name="habitatArea" type="number" min="0" max="10000" step="1" value="50" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="shell-area">舱体外壳面积 <span>m²</span></label>
+                <input id="shell-area" name="shellArea" type="number" min="0" max="20000" step="1" value="120" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="u-value">保温 U 值 <span>W/m²·K</span></label>
+                <input id="u-value" name="uValue" type="number" min="0.001" max="5" step="0.001" value="0.04" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="regolith-depth">月壤覆盖厚度 <span>m</span></label>
+                <input id="regolith-depth" name="regolithDepth" type="number" min="0" max="20" step="0.1" value="2" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="thermal-cop">热控系统 COP</label>
+                <input id="thermal-cop" name="thermalCOP" type="number" min="0.1" max="20" step="0.1" value="1.5" inputmode="decimal">
+              </div>
+              <div class="parameter-field parameter-field-wide">
+                <label for="waste-heat">废热回收抵扣 <span>kWh/day</span></label>
+                <input id="waste-heat" name="wasteHeatRecovery" type="number" min="0" max="100000" step="0.1" value="10" inputmode="decimal">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="parameter-group parameter-farm">
+            <legend><span>03</span> 农场负载参数</legend>
+            <div class="parameter-grid">
+              <div class="parameter-field">
+                <label for="grow-area">植物种植面积 <span>m²</span></label>
+                <input id="grow-area" name="growArea" type="number" min="0" max="10000" step="1" value="50" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="led-density">LED 功率密度 <span>W/m²</span></label>
+                <input id="led-density" name="ledPowerDensity" type="number" min="0" max="2000" step="1" value="150" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="light-hours">每日植物光照 <span>h/day</span></label>
+                <input id="light-hours" name="lightHours" type="number" min="0" max="24" step="0.5" value="16" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="water-power">水循环平均功率 <span>kW</span></label>
+                <input id="water-power" name="waterPumpPower" type="number" min="0" max="1000" step="0.1" value="0.5" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="air-power">空气循环平均功率 <span>kW</span></label>
+                <input id="air-power" name="airCirculationPower" type="number" min="0" max="1000" step="0.1" value="0.8" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="co2-power">CO₂ 去除 / 净化 <span>kW</span></label>
+                <input id="co2-power" name="co2RemovalPower" type="number" min="0" max="1000" step="0.1" value="0.6" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="control-power">控制与传感器 <span>kW</span></label>
+                <input id="control-power" name="controlPower" type="number" min="0" max="1000" step="0.1" value="0.3" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="oxygen-power">电解水 / 制氧 <span>kW</span></label>
+                <input id="oxygen-power" name="oxygenPower" type="number" min="0" max="1000" step="0.1" value="0.8" inputmode="decimal">
+              </div>
+              <div class="parameter-field parameter-field-wide">
+                <label for="robot-energy">除尘 / 机器人维护 <span>kWh/day</span></label>
+                <input id="robot-energy" name="robotEnergy" type="number" min="0" max="100000" step="0.1" value="3" inputmode="decimal">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="parameter-group parameter-energy">
+            <legend><span>04</span> 能源系统参数</legend>
+            <div class="parameter-grid">
+              <div class="parameter-field">
+                <label for="pv-efficiency">太阳能板效率 <span>0–1</span></label>
+                <input id="pv-efficiency" name="pvEfficiency" type="number" min="0.01" max="1" step="0.01" value="0.30" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="battery-efficiency">电池往返效率 <span>0–1</span></label>
+                <input id="battery-efficiency" name="batteryRoundTripEfficiency" type="number" min="0.01" max="1" step="0.01" value="0.85" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="battery-dod">电池可用 DOD <span>0–1</span></label>
+                <input id="battery-dod" name="usableDepthOfDischarge" type="number" min="0.01" max="1" step="0.01" value="0.80" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="battery-temp-factor">低温容量折减 <span>0–1</span></label>
+                <input id="battery-temp-factor" name="batteryTempFactor" type="number" min="0.01" max="1" step="0.01" value="0.90" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="battery-aging">电池老化系数 <span>0–1</span></label>
+                <input id="battery-aging" name="batteryAgingFactor" type="number" min="0.01" max="1" step="0.01" value="0.85" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="converter-efficiency">电力电子效率 <span>0–1</span></label>
+                <input id="converter-efficiency" name="converterEfficiency" type="number" min="0.01" max="1" step="0.01" value="0.95" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="safety-margin">安全冗余系数</label>
+                <input id="safety-margin" name="safetyMargin" type="number" min="1" max="5" step="0.1" value="1.5" inputmode="decimal">
+              </div>
+              <div class="parameter-field">
+                <label for="storage-hours">储能维持时间 <span>h</span></label>
+                <input id="storage-hours" name="storageHours" type="number" min="0" max="24" step="0.5" value="16" inputmode="decimal">
+              </div>
+            </div>
+          </fieldset>
+
+          <button class="calculate-button" type="submit">重新计算全部能源需求</button>
+        </form>
+
+        <div class="energy-results" aria-live="polite">
+          <article class="primary-result-card">
+            <div>
+              <span class="result-label">至少太阳能板面积</span>
+              <strong id="solar-panel-area">正在计算...</strong>
+            </div>
+            <p>已计入入射角、月尘、组件温度、电力电子、电池往返效率与安全冗余。</p>
+          </article>
+
+          <div class="result-card-grid">
+            <article class="metric-card"><span>每日总耗电</span><strong id="daily-load">--</strong><small>kWh/day</small></article>
+            <article class="metric-card"><span>平均负载</span><strong id="average-load">--</strong><small>kW</small></article>
+            <article class="metric-card metric-card-double">
+              <span>热控负载</span><strong id="thermal-load">--</strong><small>kW 平均功率</small>
+              <em><b id="thermal-energy">--</b> kWh/day（废热抵扣后）</em>
+            </article>
+            <article class="metric-card"><span>植物光照耗电</span><strong id="lighting-energy">--</strong><small>kWh/day</small></article>
+            <article class="metric-card"><span>水循环耗电</span><strong id="water-energy">--</strong><small>kWh/day</small></article>
+            <article class="metric-card"><span>空气与 CO₂ 系统</span><strong id="air-co2-energy">--</strong><small>kWh/day</small></article>
+            <article class="metric-card"><span>制氧耗电</span><strong id="oxygen-energy">--</strong><small>kWh/day</small></article>
+            <article class="metric-card"><span>电池所需容量</span><strong id="battery-capacity">--</strong><small>kWh</small></article>
+            <article class="metric-card"><span>太阳能系统综合效率</span><strong id="solar-system-efficiency">--</strong><small>光伏至负载侧</small></article>
           </div>
         </div>
-        <div class="assumption-grid" aria-label="计算默认假设">
-          <div>
-            <span>生态舱面积</span>
-            <strong id="solar-assumption-area">50 m²</strong>
-          </div>
-          <div>
-            <span>每日太阳发电</span>
-            <strong id="solar-assumption-sun">8 h</strong>
-          </div>
-          <div>
-            <span>储能维持时间</span>
-            <strong id="solar-assumption-storage">16 h</strong>
-          </div>
-          <div>
-            <span>电池往返效率</span>
-            <strong id="solar-assumption-battery">85%</strong>
+
+        <div class="coupling-strip" aria-label="Water Food Energy 耦合关系">
+          <span>WATER 水循环</span><i>→</i><span>FOOD 植物生产</span><i>→</i><span>O₂ / CO₂ 空气闭环</span><i>→</i><span>ENERGY 供电与储能</span>
+        </div>
+
+        <div class="analysis-grid">
+          <section class="load-analysis" aria-labelledby="load-analysis-title">
+            <div class="analysis-heading">
+              <div><span>Daily Load Mix</span><h3 id="load-analysis-title">负载占比</h3></div>
+              <small>kWh/day · %</small>
+            </div>
+            <div class="load-breakdown" id="load-breakdown"><p class="loading-text">正在生成负载占比...</p></div>
+          </section>
+
+          <div class="ems-panels">
+            <section class="ems-status-card" id="ems-status" data-level="high" aria-live="polite">
+              <span>EMS RUNNING MODE</span>
+              <strong>正在判断系统状态...</strong>
+            </section>
+            <section class="ems-advice-card" id="ems-shedding-advice">
+              <div class="analysis-heading"><div><span>Load Shedding</span><h3>EMS 分级降载建议</h3></div></div>
+              <ol class="shedding-list">
+                <li><b>L0 生命保障</b><span>舱压、氧气、CO₂去除、最低热控，不可切除</span></li>
+                <li><b>L1 水循环与空气循环</b><span>可降低频率，不可长时间关闭</span></li>
+                <li><b>L2 植物光照</b><span>可调光、缩短光周期</span></li>
+                <li><b>L3 科研与机器人</b><span>可暂停</span></li>
+                <li><b>L4 非关键显示与舒适负载</b><span>最先切除</span></li>
+              </ol>
+              <p class="saving-mode-advice" id="saving-mode-advice" hidden></p>
+            </section>
           </div>
         </div>
-        <p class="calculator-note">
-          当前为早期科研估算模型：默认外部等效低温 -60°C，太阳辐照 1361 W/m²，太阳能板效率 30%。真实工程还需要加入舱体材料、散热器、作物灯、设备发热和月面遮挡等参数。
-        </p>
+
+        <aside class="model-note">
+          <strong>模型说明</strong>
+          <p>当前模型为月球生态农场早期估算模型。模型考虑了舱体保温、外部等效温度、植物LED光照、水循环、空气循环、制氧、月尘损失、太阳入射角、电池DOD、低温容量折减、电力电子效率和生命保障安全冗余。真实工程还需要进一步考虑舱体材料、散热器效率、辐射防护、微陨石风险、气压泄漏、月面遮挡、设备老化和EMS故障模式。</p>
+          <p class="model-caveat">月壤覆盖厚度与生态舱面积当前作为工程上下文参数展示；在缺少经验证的传热换算关系前，不额外叠加经验系数。</p>
+        </aside>
       </section>
 
       <section class="section risk-section" aria-labelledby="risk-title">
@@ -280,6 +446,6 @@
       <p>Moon Farm Research · AAron-2009 · GitHub Pages Ready</p>
     </footer>
 
-    <script type="module" src="script.js"></script>
+    <script type="module" src="script.js?v=lunar-energy-1"></script>
   </body>
 </html>
